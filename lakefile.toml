@@ -1,0 +1,13 @@
+name = "ws2_full_classification"
+version = "0.1.0"
+defaultTargets = ["WS2Full"]
+
+[[lean_lib]]
+name = "WS2Full"
+roots = ["WS2Full"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

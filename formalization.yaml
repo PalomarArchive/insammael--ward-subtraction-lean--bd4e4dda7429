@@ -1,0 +1,68 @@
+version: v0.4
+project:
+  name: "Exact periods and preperiods in a family of three-move subtraction games"
+  description: >-
+    This formalization determines the least eventual period, least preperiod,
+    and periodic Grundy tail for moves {a, a+p, 2p-a} with a ≥ 1 and p > 2a.
+    It proves Ward's pair-sum identity for this family and classifies the
+    limits of the preperiod divided by the square of the largest move.
+    The sharp quadratic coefficient is 8/25.
+  authors:
+    - name: Myunglae Jo
+      orcid: "0000-0003-1480-1717"
+  responsible_maintainers: [Myunglae Jo]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["91A46"]
+sources:
+  - title: "Exact periods and preperiods for the subtraction games {a,a+p,2p-a}"
+    type: paper
+    authors: [Myunglae Jo]
+    id: "Manuscript v0.14 (2026-12-15), PDF SHA-256 63e4f1f72fa50bec95014d350b1eed424b0f70613dc9baad1561ed0e38724eac"
+    relationship: formalizes
+    note: "The compared claims are Theorem 1.1 and Corollaries 1.2, 5.3, 5.4, 5.5, and 5.6."
+  - title: "A conjecture about periods in subtraction games"
+    type: paper
+    authors: [Mark Daniel Ward]
+    id: "arXiv:1606.04029"
+    relationship: background
+    note: "Case II supplies the conjectured gcd identity."
+  - title: "Purely Periodic Three-move Subtraction Games"
+    type: paper
+    authors: [Hikaru Manabe]
+    id: "arXiv:2609.05358v3"
+    relationship: background
+    note: "Classifies pure periodicity."
+  - title: "Exact Grundy Sequences for Three-Move Subtraction Games {2,b,2b-6} with Odd b"
+    type: paper
+    authors: [Myunglae Jo]
+    id: "https://doi.org/10.5281/zenodo.22669492"
+    relationship: background
+    note: "Treats the coprime a=2 case."
+automation:
+  methods:
+    - method: agent
+      tool_setup: "OpenAI ChatGPT and Codex and Anthropic Claude"
+  notes: >-
+    Large language models assisted proof exploration, preparation of the Lean
+    formalization and revision. Myunglae Jo is the responsible author.
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate Codex sessions reviewed the main branches and derived results.
+    The previous source edition passed a clean Lean build and kernel replay.
+scope:
+  compared: >-
+    Theorem 1.1 and the distance identity. Corollary 1.2 on period selection
+    at fixed even modulus. Corollary 5.3 on losing positions. Corollary 5.4
+    on the distance-one slices and their limits. Corollary 5.5 on the sharp
+    bound, attainable limits and convergence criterion for arbitrary sequences
+    of games. Corollary 5.6 on Ward's identity for the family.
+  additional_lean_results: >-
+    The development also includes general congruence capture, the parity test
+    and the explicit finite prefix. All nine theorem and corollary statements
+    are collected in the Lean theorem WS2Full.Paper.ws2_paper.
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+known_gaps:
+  - "The auxiliary residual interval formula, converse for the outer regime and direct overlap calculation are outside the compared claims."

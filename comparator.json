@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WS2Full.ws2_main_theorem",
+    "WS2Full.ws2_zero_positions",
+    "WS2Full.checked_ward",
+    "WS2Full.Paper.checked_distance",
+    "WS2Full.Paper.checked_choice",
+    "WS2Full.Paper.checked_slices",
+    "WS2Full.Paper.checked_edge_limit",
+    "WS2Full.Paper.checked_limits"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
