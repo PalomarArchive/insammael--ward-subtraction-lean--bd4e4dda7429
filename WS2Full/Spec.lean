@@ -41,20 +41,22 @@ def shiftDown (xs : List Nat) : List Nat :=
   (xs.filter fun x => x != 0).map fun x => x - 1
 
 theorem mem_shiftDown_iff (xs : List Nat) (k : Nat) :
-    k ∈ shiftDown xs ↔ k + 1 ∈ xs := by
-  simp only [shiftDown, List.mem_map, List.mem_filter, bne_iff_ne]
-  constructor
-  · rintro ⟨x, ⟨hx, hx0⟩, hxk⟩
-    have : x = k + 1 := by omega
-    simpa [this] using hx
-  · intro hk
-    exact ⟨k + 1, ⟨hk, by omega⟩, by omega⟩
+    k ∈ shiftDown xs ↔ k + 1 ∈ xs :=
+  Iff.intro
+    (fun hm => Exists.elim (List.mem_map.mp hm) (fun x hx =>
+      let hx' := List.mem_filter.mp hx.1
+      let he : x = k + 1 := (Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr
+        (bne_iff_ne.mp hx'.2))).symm.trans (congrArg (· + 1) hx.2)
+      he ▸ hx'.1))
+    (fun hk => List.mem_map.mpr ⟨k + 1,
+      List.mem_filter.mpr ⟨hk, bne_iff_ne.mpr (Nat.succ_ne_zero k)⟩,
+      Nat.add_sub_cancel k 1⟩)
 
 theorem shiftDown_length_lt (xs : List Nat) (h0 : 0 ∈ xs) :
-    (shiftDown xs).length < xs.length := by
-  simp only [shiftDown, List.length_map]
-  rw [List.length_filter_lt_length_iff_exists]
-  exact ⟨0, h0, by simp⟩
+    (shiftDown xs).length < xs.length :=
+  (List.length_map (· - 1)).symm ▸
+    List.length_filter_lt_length_iff_exists.mpr
+      ⟨0, h0, fun h => Bool.false_ne_true ((bne_self_eq_false (0 : Nat)).symm.trans h)⟩
 
 structure MexResult (xs : List Nat) where
   value : Nat
@@ -73,12 +75,12 @@ def mexResult (xs : List Nat) : MexResult xs :=
         cases k with
         | zero => exact h0
         | succ k =>
-            have hlt : k < r.value := by omega
+            have hlt : k < r.value := Nat.lt_of_succ_lt_succ hk
             exact (mem_shiftDown_iff xs k).mp (r.below_mem k hlt) }
   else
     { value := 0
       not_mem := h0
-      below_mem := by intro k hk; omega }
+      below_mem := fun k hk => (Nat.not_lt_zero k hk).elim }
 termination_by xs.length
 decreasing_by exact shiftDown_length_lt xs h0
 
@@ -95,7 +97,7 @@ every use below; a zero entry would never be a legal move here.
 def grundy (S : List Nat) (n : Nat) : Nat :=
   mex (S.filterMap fun s => if _h : 0 < s ∧ s ≤ n then some (grundy S (n - s)) else none)
 termination_by n
-decreasing_by omega
+decreasing_by exact Nat.sub_lt (Nat.lt_of_lt_of_le _h.1 _h.2) _h.1
 
 /-- `S(a,p) = {a, W, c}` with `W = a+p`, `c = 2p-a` (manuscript eq. (2)). -/
 def S (a p : Nat) : List Nat := [a, a + p, 2 * p - a]
