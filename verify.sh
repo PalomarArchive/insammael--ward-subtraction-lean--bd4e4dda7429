@@ -9,6 +9,6 @@ export PATH="$BIN:$PATH"
 export LEAN_PATH="$PWD/.lake/build/lib/lean"
 "$BIN/lean" WS2Full/AuditPaper.lean > audit.txt
 cat audit.txt
-test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' audit.txt)" = 12
+test "$(grep -Ec 'depends on axioms: \[propext, Classical\.choice(\.\{u\})?, Quot\.sound(\.\{u\})?\]' audit.txt)" = 12
 grep -F 'WS2Full.Paper.ws2_paper : PaperResults' audit.txt
 echo 'WS2Full checks passed'
